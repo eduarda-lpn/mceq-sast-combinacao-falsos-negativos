@@ -796,6 +796,31 @@ def descrever():
     t1 = pd.DataFrame(linhas); t1.to_csv(TABS / "t1_deteccao_por_estrategia.csv", index=False)
     print("\nT1 (S1-1)\n", t1.to_string(index=False))
 
+    # T4/T5: nosso recálculo x números publicados (sca_data_1.csv, S1-1). Só descritiva.
+    sd = pd.read_csv(BRUTOS / "sca_data_1.csv")
+    sd = sd[sd["Scenario"].str.contains("S.1-1", regex=False)].copy()
+    sd["Target"] = sd["Target"].str.lower()
+    sd["Analyzer_Comb"] = sd["Analyzer_Comb"].str.lower()
+    seis = [a for a in sd["Analyzer_Comb"].unique() if set(a.split("-")) == set(FERRAMENTAS)][0]
+    aut = sd.groupby("Analyzer_Comb")["N_Detected_CVEs"].sum()
+
+    linhas = [{"estrategia": f, "nosso": int(cve[f"det_{f}"].sum()), "autores": int(aut[f])}
+              for f in FERRAMENTAS]
+    linhas.append({"estrategia": "COMBINACAO (6)", "nosso": int(cve["det_combinada"].sum()),
+                   "autores": int(aut[seis])})
+    t4 = pd.DataFrame(linhas); t4["diferenca"] = t4["nosso"] - t4["autores"]
+    t4.to_csv(TABS / "t4_nosso_vs_autores.csv", index=False)
+    print("\nT4 (nosso x autores)\n", t4.to_string(index=False))
+
+    por = cve.groupby("programa").agg(n=("cve", "size"), A_nosso=("det_melhor_individual", "sum"),
+                                      B_nosso=("det_combinada", "sum"))
+    por["A_autores"] = sd[sd["Analyzer_Comb"] == melhor].set_index("Target")["N_Detected_CVEs"]
+    por["B_autores"] = sd[sd["Analyzer_Comb"] == seis].set_index("Target")["N_Detected_CVEs"]
+    por.loc["TOTAL"] = por.sum()
+    por.loc["TOTAL sem ffmpeg"] = por.drop(index=["ffmpeg", "TOTAL"]).sum()
+    por.astype(int).to_csv(TABS / "t5_A_B_por_programa_nosso_vs_autores.csv")
+    print("\nT5 (A e B por programa, nosso x autores)\n", por.astype(int).to_string())
+
     # T2: A x B por classe (descritiva da hipotese principal e da moderadora)
     linhas = []
     for classe, g in [("Todas", cve)] + list(cve.groupby("classe")):

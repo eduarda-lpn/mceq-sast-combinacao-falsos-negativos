@@ -37,7 +37,8 @@ python src/analise.py descrever      # tabelas/*.csv + figuras/fig1_fn_e_custo.p
 Comandos opcionais (não alteram os dados limpos): `inspecionar` (esquema dos JSON/CSV),
 `diagnosticar` (evidências das divergências) e `mapeamento` (compara 12 regras alerta → função).
 
-Reexecução conferida em 09/11/2026: as três tabelas e os CSV limpos saem idênticos byte a byte.
+Reexecução conferida em 16/11: t1, t2, t3, a figura e os CSV limpos saem idênticos ao de 09/11;
+t4 e t5 foram acrescentados nessa data.
 
 Teste com dados **sintéticos** (só para ver se o código roda; nunca usar no artigo):
 ```bash
@@ -65,12 +66,15 @@ Constantes no topo de `src/analise.py`; cada uma aparece em `dados/limpos/diario
   libxml2 13 × 10). Mesmo a regra mais generosa (marcar todas as funções que contêm a linha, a que usamos)
   só chega a 233, 108, 26 e 7 funções. Logo o JSON publicado não é exatamente o insumo dos CSV, e a
   divergência não vem do nosso código.
+- Nossas detecções ficam acima das publicadas em cinco das seis ferramentas e na combinação (A: 111
+  contra 101; B: 141 contra 135), concentrado no ffmpeg.
 
 ## Estrutura
 - `src/analise.py` – pipeline (baixar, inspecionar, limpar, descrever, diagnosticar, mapeamento)
 - `dados/limpos/` – `cve_por_estrategia.csv` (1 linha por CVE), `funcoes_marcadas.csv` (1 linha por
   função), `diario_limpeza.csv`, `melhor_individual.txt`, `conferencia_*.csv`, `calibracao_mapeamento.csv`,
   `diagnostico_*.csv`
-- `tabelas/` – `t1_deteccao_por_estrategia.csv`, `t2_A_vs_B_por_classe.csv`, `t3_custo_por_programa.csv`
+- `tabelas/` – `t1_deteccao_por_estrategia.csv`, `t2_A_vs_B_por_classe.csv`, `t3_custo_por_programa.csv`, 
+  `t4_nosso_vs_autores.csv`, `t5_A_B_por_programa_nosso_vs_autores.csv`
 - `figuras/fig1_fn_e_custo.png`
 - `testes/gerar_fixture_sintetica.py` – dados INVENTADOS para testar o código
