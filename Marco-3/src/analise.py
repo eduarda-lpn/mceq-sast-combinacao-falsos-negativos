@@ -9,7 +9,7 @@ Fluxo (dados brutos -> dados limpos -> descritiva -> figura), rodando de dentro 
     python src/analise.py baixar         # (re)baixa os brutos e confere o SHA-256 do Marco 2
     python src/analise.py inspecionar    # mostra o esquema real dos JSON/CSV
     python src/analise.py limpar         # gera dados/limpos/ e o diario de limpeza (+ conferencias)
-    python src/analise.py descrever      # tabelas descritivas + figura
+    python src/analise.py descrever      # tabelas t1-t5 + figura (t4/t5 tambem leem sca_data_1.csv dos brutos)
 Comandos de conferencia (nao alteram os dados limpos):
     python src/analise.py diagnosticar   # CWE dos alertas, evidencias, intervalos de funcao suspeitos
     python src/analise.py mapeamento     # compara 12 regras alerta->funcao com os CSV dos autores
@@ -95,7 +95,7 @@ CAMPOS = {
 # eles reclassificaram: 17->20 (openssl), 670->20 (poppler), 754->119 e 755->476 (sqlite3).
 # E uma INFERENCIA a partir das contagens, nao uma regra documentada: registrar no adendo.
 LL_AJUSTE = {"17": "20", "670": "20", "754": "119", "755": "476"}
-# CVEs que os autores nao contam (192 de 193). Preencher DEPOIS de identificar no diario
+# CVEs que os autores nao contam (192 de 193). Não usada: a exclusão é feita por EXCLUIR_REF_AUSENTE.
 # (candidata: a CVE de ffmpeg/CWE-125 com funcao nao encontrada em functions.json).
 EXCLUIR_CVES = []
 # Regra DOCUMENTAL (substitui a lista manual): excluir CVE que cita funcao inexistente em
@@ -607,12 +607,13 @@ def limpar():
     ff["marcada_melhor_individual"] = ff[f"marcada_{melhor}"]
     ff.to_csv(LIMPOS / "funcoes_marcadas.csv", index=False)
     (LIMPOS / "melhor_individual.txt").write_text(melhor + "\n")
-    try:
-        conferir_cwe(cve_todas)
-        conferir_csv(cve, fun, m)
-        conferir_json_vs_csv(fun)
-    except Exception as e:           # a conferencia nao pode derrubar a limpeza
-        registrar("Conferencia com CSV dos autores NAO executada", repr(e))
+    for conferir in (lambda: conferir_cwe(cve_todas),
+                     lambda: conferir_csv(cve, fun, m),
+                     lambda: conferir_json_vs_csv(fun)):
+        try:
+            conferir()
+        except Exception as e:  # a conferencia nao pode derrubar a limpeza
+            registrar("Conferencia com CSV dos autores NAO executada", repr(e))
     pd.DataFrame(DIARIO).to_csv(LIMPOS / "diario_limpeza.csv", index=False)
     print(f"\nmelhor individual (S1-1): {melhor}")
 
@@ -801,7 +802,10 @@ def descrever():
     sd = sd[sd["Scenario"].str.contains("S.1-1", regex=False)].copy()
     sd["Target"] = sd["Target"].str.lower()
     sd["Analyzer_Comb"] = sd["Analyzer_Comb"].str.lower()
-    seis = [a for a in sd["Analyzer_Comb"].unique() if set(a.split("-")) == set(FERRAMENTAS)][0]
+    cands = [a for a in sd["Analyzer_Comb"].unique() if set(a.split("-")) == set(FERRAMENTAS)]
+    if not cands:
+        sys.exit("sca_data_1.csv sem linha da combinacao dos 6: nao da para gerar t4/t5")
+    seis = cands[0]
     aut = sd.groupby("Analyzer_Comb")["N_Detected_CVEs"].sum()
 
     linhas = [{"estrategia": f, "nosso": int(cve[f"det_{f}"].sum()), "autores": int(aut[f])}
@@ -817,7 +821,7 @@ def descrever():
     por["A_autores"] = sd[sd["Analyzer_Comb"] == melhor].set_index("Target")["N_Detected_CVEs"]
     por["B_autores"] = sd[sd["Analyzer_Comb"] == seis].set_index("Target")["N_Detected_CVEs"]
     por.loc["TOTAL"] = por.sum()
-    por.loc["TOTAL sem ffmpeg"] = por.drop(index=["ffmpeg", "TOTAL"]).sum()
+    por.drop(index=["ffmpeg", "TOTAL"], errors="ignore").sum()
     por.astype(int).to_csv(TABS / "t5_A_B_por_programa_nosso_vs_autores.csv")
     print("\nT5 (A e B por programa, nosso x autores)\n", por.astype(int).to_string())
 

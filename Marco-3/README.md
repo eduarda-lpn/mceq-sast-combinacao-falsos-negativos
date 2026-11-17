@@ -7,13 +7,13 @@ O roteiro (Seção 2) pede para 10/11: **(i)** script que carrega os dados bruto
 **(ii)** estatística descritiva e um gráfico das variáveis da hipótese principal; **(iii)** desenho
 identificado. Ainda **não** há teste inferencial aqui (é o encontro de 17/11).
 
-| Entregável | Onde |
-|---|---|
-| Documento do marco (diário, descritiva, figura, desenho) | `Marco3_Limpeza_Descritiva_Desenho.docx` |
-| Adendo ao protocolo (09/11, antes de qualquer teste) | `Adendo_Protocolo.docx` |
-| Script dados brutos → dados limpos → tabelas/figura | `src/analise.py` |
-| Dados limpos e diário de limpeza | `dados/limpos/` |
-| Tabelas descritivas e Figura 1 | `tabelas/`, `figuras/fig1_fn_e_custo.png` |
+| Entregável                                                                           | Onde |
+|--------------------------------------------------------------------------------------|---|
+| Documento do marco (diário, descritiva, figura, desenho)                             | `Marco3_Limpeza_Descritiva_Desenho.docx` |
+| Adendo ao protocolo (itens a a f em 09/11; item g em 16/11; antes de qualquer teste) | `Adendo_Protocolo.docx` |
+| Script dados brutos → dados limpos → tabelas/figura                                  | `src/analise.py` |
+| Dados limpos e diário de limpeza                                                     | `dados/limpos/` |
+| Tabelas descritivas e Figura 1                                                       | `tabelas/`, `figuras/fig1_fn_e_custo.png` |
 
 ## Pergunta (protocolo de 02/11/2026, em `../Marco-2/`)
 Em programas C reais com CVEs conhecidas (Magma v1.1, Binutils, FFmpeg), a combinação dos seis
@@ -46,7 +46,7 @@ python testes/gerar_fixture_sintetica.py /tmp/fx
 MCEQ_FIXTURE=/tmp/fx python src/analise.py limpar
 ```
 
-## Decisões tomadas depois do protocolo (registradas no Adendo de 09/11/2026)
+## Decisões tomadas depois do protocolo (registradas no Adendo: itens a a f em 09/11/2026 e item g em 16/11/2026)
 Constantes no topo de `src/analise.py`; cada uma aparece em `dados/limpos/diario_limpeza.csv`.
 - `LL_AJUSTE`: reclassificação de 4 CWE brutas (17→20, 670→20, 754→119, 755→476), **inferida** das
   contagens de `cwe_distr.csv`; não é regra documentada pelos autores.
