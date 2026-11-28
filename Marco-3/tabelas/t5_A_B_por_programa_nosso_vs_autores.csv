@@ -1,0 +1,11 @@
+programa,n,A_nosso,B_nosso,A_autores,B_autores
+binutils,59,45,50,45,50
+ffmpeg,22,14,16,7,11
+libpng,7,2,4,2,4
+libtiff,13,5,8,5,8
+libxml2,17,11,15,8,14
+openssl,21,9,14,9,14
+php,15,8,11,8,11
+poppler,22,11,14,11,14
+sqlite3,16,6,9,6,9
+TOTAL,192,111,141,101,135

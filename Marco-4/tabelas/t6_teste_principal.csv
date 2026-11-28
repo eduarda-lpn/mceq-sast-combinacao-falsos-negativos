@@ -1,0 +1,20 @@
+,valor
+n,192
+ambas,111
+so_B,30
+so_A,0
+nenhuma,51
+det_A,111
+det_B,141
+fn_A_pct,42.1875
+fn_B_pct,26.5625
+ganho_pp,15.625
+ic95_inf_pp,10.355590223516387
+ic95_sup_pp,20.799431715055473
+p_mcnemar_exato_unilateral,9.313225746154785e-10
+alfa,0.05
+decisao,rejeita H0
+cohen_h,0.3309822765198316
+fracao_FN_de_A_recuperada_pct,37.03703703703704
+fracao_FN_recuperada_ic95_inf,26.56369301504994
+fracao_FN_recuperada_ic95_sup,48.4882947593787

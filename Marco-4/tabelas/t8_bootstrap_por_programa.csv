@@ -1,0 +1,13 @@
+,valor
+n_reamostras,10000.0
+semente,2026.0
+n_programas,9.0
+ganho_media_pp,16.121500843642966
+ganho_ic95_inf_pp,11.48928982173663
+ganho_ic95_sup_pp,21.96969696969697
+prop_reamostras_ganho_le_0,0.0
+dif_ganhos_664_menos_demais_media_pp,6.762727902014679
+dif_ganhos_ic95_inf_pp,-4.430226833128186
+dif_ganhos_ic95_sup_pp,23.31358071074963
+prop_reamostras_dif_le_0,0.1718
+reamostras_sem_alguma_classe,0.0

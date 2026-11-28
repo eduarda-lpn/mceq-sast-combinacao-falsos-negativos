@@ -1,0 +1,2 @@
+teste,p_fisher_bilateral,odds_ratio,or_ic95_inf,or_ic95_sup,dif_prop_pp,dif_ic95_inf_pp,dif_ic95_sup_pp,tabela_664_demais
+Fisher exato bilateral,0.31269349946213626,1.6003781477532206,0.6528336349240255,4.229283145201565,5.948717948717949,-5.030216311697694,15.637143486791189,"[[21, 96], [9, 66]]"
