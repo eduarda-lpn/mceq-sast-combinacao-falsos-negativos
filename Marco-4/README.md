@@ -12,7 +12,7 @@ O roteiro (Seção 2) pede para 17/11: **(i)** hipótese principal testada, com 
 | Script de inferência (lê os dados limpos do Marco 3) | `src/inferencia.py` |
 | Validação das funções estatísticas | `testes/validar_estatisticas.py` |
 | Tabelas t6 a t11 e `resumo_inferencia.json` | `tabelas/` |
-| Figura 2 (ganho de detecção com IC 95%) | `figuras/fig2_ganho_deteccao.png` |
+| Figura 2 (ganho de detecção com IC 95%) e a versão de uma coluna usada no artigo | `figuras/fig2_ganho_deteccao.png`, `figuras/fig3_artigo_ganho.png` |
 
 ## Pergunta e plano (protocolo de 02/11/2026 e Adendo)
 Em programas C reais com CVEs conhecidas, a combinação dos seis analisadores estáticos (B) tem taxa de falsos
@@ -30,7 +30,7 @@ Plano confirmatório (nada foi alterado depois de ver os dados):
 Pré-requisito: dados limpos do Marco 3 (`python src/analise.py limpar` e `descrever`, de dentro de `Marco-3/`).
 ```bash
 pip install -r ../Marco-3/requirements.txt
-python src/inferencia.py                  # t6..t11, resumo_inferencia.json, conferencia_numeros.txt e fig2
+python src/inferencia.py                  # t6..t11, resumo_inferencia.json, conferencia_numeros.txt, fig2 e fig3
 python testes/validar_estatisticas.py     # confere as funções estatísticas
 ```
 O script lê `../Marco-3/dados/limpos/` e, só para a sensibilidade com os totais dos autores,

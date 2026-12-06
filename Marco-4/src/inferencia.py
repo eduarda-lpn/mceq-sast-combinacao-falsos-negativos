@@ -313,6 +313,44 @@ def figura(cl, boot, expl, aut_df, princ):
     fig.savefig(FIGS / "fig2_ganho_deteccao.png", dpi=200)
 
 
+def figura_artigo(cl, boot, expl, aut_df, princ):
+    """Figura de uma coluna (3,4 x 2,3 pol.) para o artigo: ganho de deteccao com IC 95%, virgula decimal."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    def v(x):
+        return f"{x:.1f}".replace(".", ",")
+    ex = expl.set_index("analise")
+    au = aut_df.set_index("analise")
+    linhas = [
+        (f"Todas (n = {cl['Todas']['n']})", cl["Todas"]["ganho_pp"], cl["Todas"]["ic95_inf_pp"], cl["Todas"]["ic95_sup_pp"], "conf", "o"),
+        ("Todas, bootstrap por programa", princ["ganho_pp"], boot["ganho_ic95_inf_pp"], boot["ganho_ic95_sup_pp"], "conf", "s"),
+        (f"CWE-664 (n = {cl['CWE-664']['n']})", cl["CWE-664"]["ganho_pp"], cl["CWE-664"]["ic95_inf_pp"], cl["CWE-664"]["ic95_sup_pp"], "conf", "o"),
+        (f"Demais (n = {cl['Demais']['n']})", cl["Demais"]["ganho_pp"], cl["Demais"]["ic95_inf_pp"], cl["Demais"]["ic95_sup_pp"], "conf", "o"),
+        (f"Sem ffmpeg (n = {int(ex.loc['sem ffmpeg', 'n'])})", ex.loc["sem ffmpeg", "ganho_pp"], ex.loc["sem ffmpeg", "ic95_inf_pp"], ex.loc["sem ffmpeg", "ic95_sup_pp"], "expl", "o"),
+        ("Totais dos autores", au.loc["totais dos autores: Todas", "ganho_pp"], au.loc["totais dos autores: Todas", "ic95_inf_pp"], au.loc["totais dos autores: Todas", "ic95_sup_pp"], "expl", "o"),
+    ]
+    cores = {"conf": "#1f77b4", "expl": "#7f7f7f"}
+    fig, ax = plt.subplots(figsize=(3.4, 2.25))
+    y = np.arange(len(linhas))[::-1]
+    for yi, (rot, g, L, U, grupo, marca) in zip(y, linhas):
+        ax.hlines(yi, L, U, color=cores[grupo], lw=1.6)
+        ax.plot(g, yi, marca, color=cores[grupo], ms=4.5, zorder=3)
+        ax.text(U + 0.7, yi, f"{v(g)} [{v(L)}; {v(U)}]", va="center", fontsize=5.6)
+    ax.axvline(0, color="black", lw=0.8)
+    ax.axhline(len(linhas) - 4.5, color="#cccccc", lw=0.6, ls="--")
+    ax.set_yticks(y, [l[0] for l in linhas], fontsize=6)
+    ax.set_xlim(-1, 41)
+    ax.set_ylim(-0.6, len(linhas) - 0.4)
+    ax.tick_params(axis="x", labelsize=6)
+    ax.set_xlabel("Ganho sobre o CommSCA (p.p.; IC 95%)", fontsize=6)
+    ax.text(40.6, len(linhas) - 0.72, "confirmatório", color=cores["conf"], ha="right", fontsize=5.6)
+    ax.text(40.6, len(linhas) - 4.72, "exploratório", color=cores["expl"], ha="right", fontsize=5.6)
+    fig.tight_layout(pad=0.4)
+    fig.savefig(FIGS / "fig3_artigo_ganho.png", dpi=300)
+
+
 def conferencia(R):
     """Escreve tabelas/conferencia_numeros.txt: os numeros-chave do documento, com virgula decimal."""
     def v(x, n=1):
@@ -409,6 +447,7 @@ def main():
                            "pvalores_exploratorios": 1}}
     (TABS / "resumo_inferencia.json").write_text(json.dumps(resumo, indent=2, ensure_ascii=False, default=float),
                                                  encoding="utf-8")
+    figura_artigo(cl, boot, ex, aut, princ)
     conferencia(resumo)
     print("\nfigura:", FIGS / "fig2_ganho_deteccao.png")
 

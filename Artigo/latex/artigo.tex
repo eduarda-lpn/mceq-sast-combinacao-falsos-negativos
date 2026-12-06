@@ -1,0 +1,255 @@
+%\documentclass[sigconf, nonacm, screen, anonymous, language=portuguese, language=spanish, language={main=english}]{acmart} % VERSAO DE AVALIACAO
+\documentclass[sigconf, nonacm, screen, language=portuguese, language=spanish, language={main=english}]{acmart}             % VERSAO FINAL
+
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    \normalfont B\kern-0.5em{\scshape i\kern-0.25em b}\kern-0.8em\TeX}}}
+
+%% NAO carregue o pacote babel manualmente: a classe acmart ja o
+%% carrega automaticamente com os idiomas indicados nas opcoes
+%% "language=..." do \documentclass acima (evita conflito de dupla
+%% carga do babel).
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\let\Bbbk\relax
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+
+%% Remove o bloco de identificacao ACM (nao se aplica ao evento)
+\settopmatter{printccs=false, printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+%% =====================================================================
+%% CABECALHO PERSONALIZADO (dados do evento a esquerda, autores a
+%% direita)
+%% ---------------------------------------------------------------------
+%% - O lado ESQUERDO do cabecalho traz o nome/edicao do evento, local
+%%   e datas. Edite a macro \cotbEventInfo abaixo se necessario.
+%% - O lado DIREITO do cabecalho traz os autores do trabalho:
+%%     * ate 3 (tres) autores: lista todos os nomes (gerado
+%%       automaticamente a partir dos comandos \author usados mais
+%%       abaixo, no mesmo formato usado pela classe acmart);
+%%     * mais de 3 (tres) autores: exibe apenas o PRIMEIRO autor
+%%       seguido de "et al." (tambem gerado automaticamente).
+%%   Nao e necessario editar nada manualmente: o comportamento eh
+%%   determinado pela quantidade de comandos \author preenchidos
+%%   na secao de autores, logo abaixo.
+%% =====================================================================
+\makeatletter
+\newcounter{cotbNumAuthors}
+\let\cotb@originalauthor\author
+\renewcommand{\author}[1]{%
+  \stepcounter{cotbNumAuthors}%
+  \ifnum\value{cotbNumAuthors}=1
+    \gdef\cotbFirstAuthorName{#1}%
+  \fi
+  \cotb@originalauthor{#1}%
+}
+\makeatother
+
+%% Dados do evento exibidos do lado esquerdo do cabecalho (mantenha
+%% o texto curto, em ate duas linhas, para nao colidir com o lado
+%% direito):
+\newcommand{\cotbEventInfo}{MCEQ 12576 --- Projeto Final\\ PUC-Campinas, 2º semestre de 2026}
+
+%% Autores exibidos do lado direito do cabecalho (logica automatica
+%% de "et al." para mais de 3 autores):
+\newcommand{\cotbHeaderAuthors}{%
+  \ifnum\value{cotbNumAuthors}>3
+    \cotbFirstAuthorName\ et al.%
+  \else
+    \shortauthors
+  \fi
+}
+
+%% Espaco reservado para o cabecalho de duas linhas nao colidir com
+%% o corpo do texto:
+\setlength{\headheight}{24pt}
+
+\AtBeginDocument{%
+  \fancypagestyle{firstpagestyle}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0.4pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+    \fancyhead[L]{\begin{minipage}[b]{0.62\textwidth}\raggedright
+      \scriptsize\cotbEventInfo\end{minipage}}%
+    \fancyhead[R]{\begin{minipage}[b]{0.34\textwidth}\raggedleft
+      \scriptsize\cotbHeaderAuthors\end{minipage}}%
+    \fancyfoot[C]{\if@ACM@printfolios\thepage\fi}%
+  }%
+  \fancypagestyle{standardpagestyle}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{0.4pt}%
+    \renewcommand{\footrulewidth}{0pt}%
+    \fancyhead[L]{\begin{minipage}[b]{0.62\textwidth}\raggedright
+      \scriptsize\cotbEventInfo\end{minipage}}%
+    \fancyhead[R]{\begin{minipage}[b]{0.34\textwidth}\raggedleft
+      \scriptsize\cotbHeaderAuthors\end{minipage}}%
+    \fancyfoot[C]{\if@ACM@printfolios\thepage\fi}%
+  }%
+  %% IMPORTANTE: a classe acmart ja executa "\pagestyle{standardpagestyle}"
+  %% durante o carregamento (antes desta redefinicao ter efeito). Por
+  %% isso, e necessario chamar \pagestyle novamente aqui, para que o
+  %% cabecalho das paginas internas passe a usar a versao customizada
+  %% definida acima (evento a esquerda, autores a direita).
+  \pagestyle{standardpagestyle}%
+}
+
+
+\begin{document}
+
+\title{Does Combining Static Analyzers Reduce False Negatives? Evidence from 192 Real-World C CVEs}
+\translatedtitle{portuguese}{Combinar analisadores estáticos reduz falsos negativos? Evidências de 192 CVEs reais em C}
+\titlenote{Vídeo da equipe (YouTube, não listado): [link do vídeo].}
+\author{Eduarda Luiza Pinheiro Nepomuceno}
+\affiliation{%
+  \institution{Pontifícia Universidade Católica de Campinas (PUC-Campinas)}
+  \streetaddress{Engenharia de Software, Escola Politécnica}
+  \city{Campinas}
+  \state{SP}
+  \country{Brasil}}
+\email{eduarda.lpn@gmail.com}
+
+\author{Jhenifer Laís Barbosa}
+\affiliation{%
+  \institution{Pontifícia Universidade Católica de Campinas (PUC-Campinas)}
+  \streetaddress{Engenharia de Software, Escola Politécnica}
+  \city{Campinas}
+  \state{SP}
+  \country{Brasil}}
+\email{[e-mail]}
+
+\begin{abstract}
+Static analyzers for C miss many real vulnerabilities, and combining them is a common recommendation whose gain and cost are poorly quantified. Using the replication package of Lipp et al. (ISSTA 2022), we compare, on 192 CVEs from nine C programs, the false-negative (FN) rate of the best individual analyzer (CommSCA) with that of the combination of six analyzers, in a paired design. The combination detected 30 more CVEs and none fewer: the FN rate dropped from 42.2\% to 26.6\% (difference of 15.6 percentage points; 95\% CI [10.4; 20.8]; one-sided exact McNemar test, p = 9.3 $\times$ 10\textsuperscript{$-$10}), at the cost of about 1.8 times more flagged functions. We found no evidence that the gain depends on the CWE class (p = 0.31), but the test has low power. The results are preliminary: our per-CVE recomputation is above the totals published by the authors (111 versus 101 for CommSCA), and the combination contains the best individual analyzer by construction.
+\end{abstract}
+
+\keywords{static analysis; false negatives; CVE; tool combination; McNemar test}
+
+\maketitle
+
+\selectlanguage{portuguese}
+
+\noindent\textbf{Resumo.} Analisadores estáticos de C deixam passar muitas vulnerabilidades reais, e combiná-los é uma recomendação comum cujo ganho e custo são pouco quantificados. Com o pacote de replicação de Lipp et al. (ISSTA 2022), comparamos, em 192 CVEs de nove programas em C, a taxa de falsos negativos (FN) do melhor analisador individual (CommSCA) com a da combinação de seis analisadores, em desenho pareado. A combinação detectou 30 CVEs a mais e nenhuma a menos: o FN caiu de 42,2\% para 26,6\% (diferença de 15,6 p.p.; IC 95\% [10,4; 20,8]; McNemar exato unilateral, p = 9,3 $\times$ 10\textsuperscript{$-$10}), com cerca de 1,8 vez mais funções sinalizadas. Não encontramos evidência de que o ganho dependa da classe CWE (p = 0,31), mas o teste tem pouco poder. Os resultados são preliminares: nosso recálculo por CVE fica acima dos totais publicados pelos autores (111 contra 101 para o CommSCA), e a combinação contém o melhor individual por construção.
+
+\noindent\textbf{Palavras-chave:} análise estática; falsos negativos; CVE; combinação de ferramentas; teste de McNemar.
+
+
+\section{Introdução}
+Analisadores estáticos de segurança (SAST) procuram vulnerabilidades sem executar o programa e fazem parte de revisões de código e de pipelines de integração contínua. Lipp et al. \cite{lipp22} avaliaram seis analisadores de C em programas reais com CVEs conhecidas e mostram que, conforme a ferramenta, de 47\% a 80\% das vulnerabilidades ficam sem alerta; ao combinar os resultados, a taxa de falsos negativos cai (para 30\% a 69\%), ao custo de mais funções sinalizadas.
+
+Combinar ferramentas é uma recomendação comum, mas falta quantificá-la contra a comparação mais difícil: o melhor analisador usado sozinho. Quanto a combinação reduz os falsos negativos, com que incerteza, e esse ganho depende do tipo de vulnerabilidade?
+
+\textbf{Pergunta de pesquisa.} Em programas C reais com CVEs conhecidas, a combinação de seis analisadores estáticos tem taxa de falsos negativos menor que a do melhor analisador individual? Essa diferença muda entre vulnerabilidades da classe CWE-664 (memória e recursos) e as demais? \textbf{Hipóteses.} Seja $\mu$\textsubscript{A} a taxa de FN do melhor individual (A) e $\mu$\textsubscript{B} a da combinação dos seis (B). H0: $\mu$\textsubscript{B} = $\mu$\textsubscript{A}; H1 (unilateral): $\mu$\textsubscript{B} $<$ $\mu$\textsubscript{A}. Hipótese secundária (bilateral): a diferença $\mu$\textsubscript{A} $-$ $\mu$\textsubscript{B} em CWE-664 difere da diferença nas demais classes.
+
+\textbf{Tipo de estudo.} É um experimento publicado: usamos apenas dados públicos de um pacote de replicação \cite{lipp22data}, sem executar ferramenta alguma, e todas as estratégias foram aplicadas a todas as CVEs. A classe CWE é uma característica da vulnerabilidade, não foi atribuída, e sobre ela só falamos em associação. O plano (hipóteses, testes, $\alpha$ e semente) foi registrado em protocolo de 02/11/2026, antes da análise, e em adendo datado; o que veio depois é declarado como tal. \textbf{Contribuições:} (i) uma estimativa do ganho de detecção da combinação, em pontos percentuais e com IC; (ii) a comparação entre classes CWE, com análise de poder; (iii) o registro de uma reprodução parcial dos números dos autores, com análises de sensibilidade.
+
+
+\section{Trabalhos relacionados}
+Lipp et al. \cite{lipp22}, origem dos nossos dados, avaliam seis analisadores (um deles comercial e anônimo, o CommSCA) em programas C com 192 CVEs e já mostram que combinar ferramentas reduz os falsos negativos; usamos os resultados desse pacote \cite{lipp22data}. Stefanović et al. \cite{stef20} revisam 22 estudos primários sobre ferramentas de análise estática e concluem que nenhuma isolada cobre todos os tipos de defeito, apontando a combinação como direção, sem quantificar o ganho. Dalaq et al. \cite{dalaq25}, em uma revisão sistemática de ferramentas SAST, também concluem que nenhuma é a melhor em todos os aspectos. Charoenwet et al. \cite{charoenwet24} avaliam cinco analisadores em 815 commits que introduziram vulnerabilidades (319 CVEs de 92 projetos C/C++) e relatam que, juntos, detectam 78\% dos commits, contra 52\% do Flawfinder sozinho. Nosso trabalho se diferencia por usar a CVE como unidade, comparar a combinação com o \textit{melhor} individual em desenho pareado e relatar tamanho de efeito com IC, comparação entre classes CWE e análise de poder.
+
+
+\section{Método}
+\textbf{Base e medição.} Usamos o pacote de replicação de Lipp, Banescu e Pretschner \cite{lipp22,lipp22data} (Zenodo, DOI 10.5281/\allowbreak zenodo.\allowbreak 6584404, versão 1.0.1; licença CC BY 4.0; acesso em 02/11/2026). Os autores aplicaram seis analisadores (Flawfinder 2.0.11, Cppcheck 2.3, Infer 0.14.0, CodeChecker 6.12.0, CodeQL 2.1.3 e a ferramenta comercial CommSCA) a nove programas de C (binutils, ffmpeg, libpng, libtiff, libxml2, openssl, php, poppler e sqlite3) com CVEs conhecidas, e publicaram cada alerta com arquivo, linha e CWE, além das funções afetadas por cada CVE. Não executamos analisador algum.
+
+\textbf{Variáveis.} A unidade é a CVE (n = 192; 117 da classe CWE-664 e 75 das demais, pela hierarquia dos autores). A resposta é binária: no cenário S1-1, uma CVE é detectada se ao menos uma função afetada recebeu ao menos um alerta (sem exigir a CWE correta); resumimos como taxa de FN (\%). O fator é a estratégia: A, o melhor analisador individual, definido no protocolo como o de maior taxa de detecção (CommSCA, 111 de 192), e B, a união dos alertas dos seis. A moderadora é a classe CWE. Como a base não diz quais alertas são falsos, o custo é a porcentagem de funções sinalizadas, que apenas aproxima os falsos positivos.
+
+\textbf{Limpeza.} Um script reprodutível liga cada alerta às funções cujo intervalo de linhas o contém (regra escolhida entre 12 variantes por reproduzir os CSV dos autores, e não pelo efeito sobre H1), exclui 1 das 193 CVEs (CVE-2018-1999015, que cita função inexistente) e reclassifica 4 CWE brutas por inferência a partir dos totais publicados. Como os CSV dos autores só trazem totais, o par por CVE foi recalculado dos alertas. A reprodução é parcial: 42 de 54 detecções e 36 de 63 contagens de funções marcadas coincidem; nosso A é 111 contra 101 dos autores e nosso B é 141 contra 135, com a diferença concentrada no ffmpeg.
+
+\textbf{Desenho e testes.} O desenho é um fatorial 2 $\times$ 2 misto: a estratégia é comparada na mesma CVE (pareado, k = 2) e a classe CWE define grupos independentes. O efeito principal foi testado com McNemar exato unilateral ($\alpha$ = 0,05) \cite{mont18}, que usa só as CVEs em que A e B discordam e dispensa aproximação normal. A interação foi testada com Fisher exato bilateral ($\alpha$ = 0,05) sobre a proporção de CVEs que A perde e B detecta. O tamanho de efeito é a diferença das taxas de FN ($\mu$\textsubscript{A} $-$ $\mu$\textsubscript{B}) em pontos percentuais, com IC 95\% de Newcombe para proporções pareadas \cite{newc98a} ou independentes \cite{newc98b}, mais o número de CVEs a mais detectadas \cite{kamp07}. Como CVEs do mesmo programa podem ser dependentes, o teste alternativo previsto no protocolo é o bootstrap por programa (10.000 reamostras de programas, \textit{default\_rng}(2026), IC por percentis).
+
+Como B contém todos os alertas de A, nenhuma CVE é detectada só por A (c = 0 por construção): o p-valor do McNemar é 0,5\textsuperscript{b} e pouco informa, e a interpretação se apoia no efeito e no IC. Como complementos descritivos fora do protocolo, calculamos a fração dos FN de A recuperada pela combinação, o \textit{h} de Cohen \cite{cohen88}, o bootstrap da diferença de ganhos entre classes e o poder exato do Fisher. Análises fora do plano são exploratórias, trazem só estimativas e IC, e são contadas (Seção 4.1) \cite{wass16}. \textbf{Reprodutibilidade.} Código, dados limpos e instruções estão no repositório; a semente é fixa e duas execuções dão saídas idênticas.
+
+
+\section{Resultados preliminares}
+\textbf{Descritiva.} O CommSCA (A) detectou 111 das 192 CVEs (FN de 42,2\%) e a combinação (B), 141 (FN de 26,6\%). A porcentagem de funções sinalizadas subiu de 17,9\% (A) para 33,1\% (B), cerca de 1,8 vez mais funções para triar. A Tabela 1 e a Figura 1 resumem o ganho.
+
+\begin{table}[htb]
+  \caption{Taxa de FN do melhor individual (A) e da combinação (B), CVEs detectadas só por B e ganho A $-$ B (em p.p.), por classe CWE.}
+  \label{tab:ganho}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    \textbf{Classe} & \textbf{n} & \textbf{FN A (\%)} & \textbf{FN B (\%)} & \textbf{Só B} & \textbf{Ganho [IC 95\%]} \\
+    \midrule
+    Todas & 192 & 42,2 & 26,6 & 30 & 15,6 [10,4; 20,8] \\
+    CWE-664 & 117 & 45,3 & 27,4 & 21 & 17,9 [10,7; 24,9] \\
+    Demais & 75 & 37,3 & 25,3 & 9 & 12,0 [4,2; 19,8] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Hipótese principal (confirmatório).} Dos 192 pares, 30 CVEs foram detectadas só por B e nenhuma só por A (111 por ambas e 51 por nenhuma). O McNemar exato unilateral dá p = 9,3 $\times$ 10\textsuperscript{$-$10} $<$ $\alpha$ = 0,05: rejeitamos H0. O efeito é de 15,6 p.p. (IC 95\% de Newcombe [10,4; 20,8]): a combinação recupera 37,0\% dos FN de A (30 de 81; IC exato [26,6; 48,5]; \textit{h} de Cohen = 0,33, entre pequeno e médio nas convenções de \cite{cohen88}). Como c = 0, o p-valor pouco informa; o que importa é um ganho de cerca de 10 a 21 p.p. frente a cerca de 1,8 vez mais funções para triar. Mesmo combinando tudo, 26,6\% das CVEs seguem sem nenhum alerta.
+
+\textbf{Interação com a classe CWE (confirmatório).} O ganho foi de 17,9 p.p. em CWE-664 e 12,0 p.p. nas demais; a diferença, 5,9 p.p. (IC 95\% [$-$5,0; 15,6]), não é distinguível de zero (Fisher bilateral, p = 0,31; razão de chances 1,60, IC 95\% [0,65; 4,23]). Isso não prova igualdade: com 117 e 75 CVEs, o poder exato do Fisher é 0,16 para uma diferença verdadeira de 6 p.p., e só diferenças de cerca de 17,5 p.p. seriam detectadas com 80\% de poder. O resultado é inconclusivo.
+
+\textbf{Teste alternativo.} O bootstrap por programa dá ganho com IC 95\% [11,5; 22,0] (em nenhuma das 10.000 reamostras o ganho foi $\leq$ 0) e IC [$-$4,4; 23,3] para a diferença de ganhos entre classes: as conclusões se mantêm.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.98\columnwidth]{fig3_artigo_ganho.png}
+  \caption{Ganho de detecção da combinação sobre o CommSCA (p.p.), com IC 95\%. Azul: plano confirmatório; cinza: exploratório. A linha vertical marca ganho zero.}
+  \label{fig:ganho}
+\end{figure}
+
+
+\subsection{Análises exploratórias}
+Foram feitos 2 testes confirmatórios e 10 estimativas exploratórias (1 p-valor exploratório); 1 das 193 CVEs foi excluída (Seção 3). Sem o ffmpeg (n = 170), onde está quase toda a divergência com os autores, o ganho é de 16,5 p.p. [10,7; 22,1]; com os totais publicados pelos autores, 17,7 p.p. [12,1; 23,1] (19,7 em CWE-664 e 14,7 nas demais; Fisher p = 0,44). Retirar uma ferramenta por vez mostra que o Cppcheck não acrescenta nenhuma CVE (ganho de 15,6 p.p. sem ele), que o CodeQL é a que mais contribui entre as demais (10,4 p.p. sem ele) e que, sem o CommSCA, a união das cinco fica abaixo dele ($-$1,6 p.p. [$-$9,6; 6,5]). São resultados sem decisão de significância.
+
+
+\section{Ameaças à validade}
+\textbf{Conclusão.} A classe das demais tem 75 CVEs e o teste de interação tem pouco poder (0,16 para a diferença observada); o p-valor do McNemar é pouco informativo (c = 0) e há só 9 programas para o bootstrap. Mitigação: relatamos efeito e IC, o bootstrap por programa e a análise de poder, e não só o p-valor. \textbf{Interna.} O recálculo fica acima dos totais dos autores (A: 111 contra 101; B: 141 contra 135), e em 4 casos eles contam mais funções marcadas pelo Cppcheck do que há linhas com alerta no JSON publicado, o que sugere que esse JSON não é exatamente o insumo dos CSV. A regra alerta$\rightarrow$função foi escolhida por reproduzir os CSV dos autores. CVEs do mesmo programa não são independentes (binutils tem 30,7\% das CVEs) e o Magma reinsere bugs antigos em versões novas. Mitigação: regra de A fixada no protocolo, adendo datado, sensibilidades sem ffmpeg e com os totais dos autores, e bootstrap por programa. \textbf{Construção.} Detecção no cenário S1-1 é ter alerta em função afetada, o que não garante que a ferramenta apontou a vulnerabilidade (o cenário S1-2, que exige a CWE correta, não foi analisado). Funções sinalizadas aproximam o custo, mas não são falsos positivos. A classe CWE segue a hierarquia dos autores, com 4 reclassificações inferidas por nós. Mitigação: rótulos explícitos e declaração das inferências. \textbf{Externa.} Só C, 9 programas, ferramentas de 2020-2021 (Infer 0.14.0) e uma ferramenta comercial anônima, com CVEs já conhecidas de um benchmark: os resultados não se estendem a outras linguagens, ferramentas atuais ou código novo.
+
+
+\section{Conclusão e próximos passos}
+Nos dados de Lipp et al. \cite{lipp22,lipp22data}, combinar seis analisadores estáticos reduziu a taxa de falsos negativos em 15,6 p.p. (IC 95\% [10,4; 20,8]) em relação ao melhor individual, ao custo de cerca de 1,8 vez mais funções sinalizadas; ainda restam 26,6\% de CVEs sem alerta. Não há evidência de que o ganho difira entre CWE-664 e as demais classes, mas o resultado é inconclusivo, por falta de poder. Os resultados são preliminares e valem para esta base. Para um estudo completo, faltam: o cenário S1-2, uma explicação dos autores para a divergência nas contagens, mais CVEs (para dar poder à interação) e uma medida de falsos positivos reais.
+
+
+\section*{Disponibilidade de dados e código}
+Repositório (código, dados limpos e instruções de reexecução): https://github.com/eduarda-lpn/mceq-sast-combinacao-falsos-negativos. Base: Lipp et al. \cite{lipp22data}, Zenodo, DOI 10.5281/\allowbreak zenodo.\allowbreak 6584404 (v1.0.1), CC BY 4.0, acesso em 02/11/2026. Vídeo (YouTube, não listado): [link do vídeo].
+
+\section*{Declaração de Uso de Inteligência Artificial}
+Utilizamos o Claude (Anthropic) em quatro etapas: (i) revisão da consistência entre os documentos, o script de limpeza e as tabelas dos Marcos 3 a 5; (ii) geração e revisão do código de análise inferencial (src/inferencia.py) e de seus testes de validação; (iii) redação de rascunhos das seções do artigo, do roteiro do vídeo e das instruções do repositório; e (iv) montagem do artigo nos templates (Word e LaTeX) e revisão gramatical. Nenhum dado, número ou figura foi gerado ou alterado pela ferramenta: todos os resultados foram produzidos pela execução do código do repositório pela equipe e conferidos por nós. As referências foram verificadas por nós nas fontes originais. Os autores declaram ter revisado integralmente o conteúdo gerado e assumem total responsabilidade pela precisão, originalidade e integridade científica do trabalho.
+
+\bibliographystyle{ACM-Reference-Format}
+\begin{thebibliography}{99}
+
+\bibitem{lipp22}
+S. Lipp, S. Banescu, A. Pretschner. 2022. An Empirical Study on the Effectiveness of Static C Code Analyzers for Vulnerability Detection. In \textit{Proceedings of ISSTA 2022}. ACM, 544--555. DOI: 10.1145/\allowbreak 3533767.\allowbreak 3534380.\allowbreak 
+
+\bibitem{lipp22data}
+S. Lipp, S. Banescu, A. Pretschner. 2022. Pacote de replicação de [1]. Zenodo, versão 1.0.1. DOI: 10.5281/\allowbreak zenodo.\allowbreak 6584404.\allowbreak  Acesso em 02 nov. 2026.
+
+\bibitem{stef20}
+D. Stefanović, D. Nikolić, D. Dakić, I. Spasojević, S. Ristić. 2020. Static Code Analysis Tools: A Systematic Literature Review. In \textit{Proceedings of the 31st DAAAM International Symposium}. DAAAM International, Viena, 565--573. DOI: 10.2507/\allowbreak 31st.\allowbreak daaam.\allowbreak proceedings.\allowbreak 078.\allowbreak 
+
+\bibitem{dalaq25}
+D. Dalaq, K. F. Daya, A. Dalaq, M. N. Arefin, M. K. Niazi. 2025. A Systematic Literature Review on Static Application Security Testing (SAST) Tools: Evaluation, Benchmarks, Challenges, and Future Directions. In \textit{EASE Companion '25}. ACM, Istambul.
+
+\bibitem{charoenwet24}
+W. Charoenwet, P. Thongtanunam, V.-T. Pham, C. Treude. 2024. An Empirical Study of Static Analysis Tools for Secure Code Review. In \textit{Proceedings of ISSTA 2024}. arXiv:2407.12241.
+
+\bibitem{mont18}
+D. C. Montgomery, G. C. Runger. 2018. \textit{Applied Statistics and Probability for Engineers} (7th ed.). Wiley, Hoboken.
+
+\bibitem{newc98a}
+R. G. Newcombe. 1998. Improved confidence intervals for the difference between binomial proportions based on paired data. \textit{Statistics in Medicine} 17, 22 (1998), 2635--2650.
+
+\bibitem{newc98b}
+R. G. Newcombe. 1998. Interval estimation for the difference between independent proportions: comparison of eleven methods. \textit{Statistics in Medicine} 17, 8 (1998), 873--890.
+
+\bibitem{kamp07}
+V. B. Kampenes, T. Dybå, J. E. Hannay, D. I. K. Sjøberg. 2007. A systematic review of effect size in software engineering experiments. \textit{Information and Software Technology} 49, 11--12 (2007), 1073--1086. DOI: 10.1016/\allowbreak j.\allowbreak infsof.\allowbreak 2007.\allowbreak 02.\allowbreak 015.\allowbreak 
+
+\bibitem{cohen88}
+J. Cohen. 1988. \textit{Statistical Power Analysis for the Behavioral Sciences} (2nd ed.). Lawrence Erlbaum, Hillsdale.
+
+\bibitem{wass16}
+R. L. Wasserstein, N. A. Lazar. 2016. The ASA's statement on p-values: context, process, and purpose. \textit{The American Statistician} 70, 2 (2016), 129--133. DOI: 10.1080/\allowbreak 00031305.\allowbreak 2016.\allowbreak 1154108.\allowbreak 
+
+\end{thebibliography}
+
+\end{document}
