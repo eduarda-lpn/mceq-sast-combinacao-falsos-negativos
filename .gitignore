@@ -1,3 +1,4 @@
 # arquivos temporarios do Word/Excel
 ~$*
 __pycache__/
+.idea

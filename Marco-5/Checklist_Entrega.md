@@ -12,7 +12,7 @@ Baseado na Seção 10 do roteiro. Legenda: ✔ pronto · ☐ falta (ação da eq
 - ☐ **Link do vídeo dentro do artigo** (nota do título e Disponibilidade de dados e código): hoje está `[link do vídeo]`.
 - ☐ **Vídeo no YouTube**, "não listado", ≤ 10 min, com os dois membros apresentando partes identificadas (roteiro em `Marco-5/`).
 - ☐ **Link do vídeo testado em janela anônima**.
-- ☐ **Repositório publicado** com dados (ou link), script e instruções; **link no artigo** (hoje `[link do repositório]`).
+- ✔ Repositório com dados, script e instruções; link no artigo (`latex/artigo.tex`, Disponibilidade de dados e código). ☐ Confirmar que o repositório está **público** no GitHub.
 - ✔ Seção "Declaração de Uso de Inteligência Artificial" antes das Referências. ☐ **Confirmar** o texto com o que de fato aconteceu (inclua outras ferramentas, se houve).
 - ☐ Entrega em 01/12/2026, no dia da aula (Canvas).
 
@@ -25,11 +25,10 @@ Baseado na Seção 10 do roteiro. Legenda: ✔ pronto · ☐ falta (ação da eq
 - ☐ Alguém de fora da equipe reexecutou o repositório e obteve os mesmos números.
 - ☐ Os dois membros sabem explicar base, desenho, teste e resultado (arguição, R8): ensaiem com as perguntas do roteiro do vídeo.
 
-## Campos do artigo para preencher à mão (procure por "[" no Word)
-1. `[e-mail]` dos dois autores (primeira página).
-2. `[link do vídeo]` na nota do título (primeira página) e em Disponibilidade de dados e código.
-3. `[link do repositório]` em Disponibilidade de dados e código.
-4. Declaração de Uso de IA: confirmar e ajustar.
+## Campos do artigo para preencher à mão
+Na versão final (`Artigo/latex/artigo.tex`) falta só um campo: `[link do vídeo]`, na linha `\newcommand{\linkvideo}{...}`
+(vale para a nota do título e para Disponibilidade de dados e código). E-mails e link do repositório já estão preenchidos.
+Conferir também a Declaração de Uso de IA. As correções feitas no artigo estão em `Artigo/correcoes_para_artigo.md`.
 
 ## Calendário sugerido pelo roteiro
 Gravar o vídeo depois de 24/11 e publicar até 29/11; testar o link em 30/11; entregar o PDF do artigo em 01/12.

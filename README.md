@@ -44,7 +44,7 @@ python testes/validar_estatisticas.py   # confere as funções estatísticas (Mc
 | `Marco-3/` | 10/11 | Script brutos → limpos (`src/analise.py`), descritiva + Figura 1, desenho, adendo ao protocolo |
 | `Marco-4/` | 17/11 | Hipótese principal testada (McNemar exato, p-valor, efeito, IC), interação, bootstrap por programa, exploratórias, rascunho de Método e Resultados (`src/inferencia.py`) |
 | `Marco-5/` | 24/11 | Roteiro do vídeo com a divisão de partes e checklist de entrega |
-| `Artigo/` | 01/12 | Artigo final no template ACM (Word e LaTeX) e prévia em PDF |
+| `Artigo/` | 01/12 | Artigo final no template ACM (`latex/artigo.tex`; versão Word anterior) e `correcoes_para_artigo.md` |
 
 ## Uso de IA
 Utilizamos o Claude (Anthropic) para revisar a consistência dos documentos e do código, gerar e revisar `Marco-4/src/inferencia.py` e
