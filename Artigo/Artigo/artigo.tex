@@ -23,13 +23,24 @@
 %% portugues, por isso a linha abaixo.
 \addto\captionsportuguese{\renewcommand\keywordsname{Palavras-chave}}
 
+%% Palavras-chave logo abaixo de cada resumo. A acmart, por padrao,
+%% imprime todos os resumos e so depois todas as palavras-chave
+%% (Abstract, Resumo, Keywords, Palavras-chave). Para obter a ordem
+%% Abstract, Keywords, Resumo, Palavras-chave, as palavras-chave vao
+%% dentro de cada ambiente de resumo com este comando, que reproduz o
+%% mesmo estilo de titulo usado pela classe. O titulo sai no idioma do
+%% resumo ("Keywords" ou "Palavras-chave").
+\makeatletter
+\newcommand\palavraschave[1]{\par\@specialsection{\keywordsname}\noindent#1\par}
+\makeatother
+
 %% =====================================================================
 %% CAMPO A PREENCHER (um unico lugar): link do video (YouTube, nao
 %% listado). Ele aparece na nota do titulo e em "Disponibilidade de
 %% dados e codigo". Exemplo:
 %%   \newcommand{\linkvideo}{\url{https://youtu.be/XXXXXXXXXXX}}
 %% =====================================================================
-\newcommand{\linkvideo}{[link do vídeo]}
+\newcommand{\linkvideo}{\url{https://youtu.be/QFrNQrUFZSM}}
 \newcommand{\linkrepo}{\url{https://github.com/eduarda-lpn/mceq-sast-combinacao-falsos-negativos}}
 
 %% Remove o bloco de identificacao ACM (nao se aplica ao evento)
@@ -128,7 +139,6 @@
 %% =====================================================================
 \title{Does Combining Static Analyzers Reduce False Negatives? Evidence from 192 Real-World C CVEs}
 \translatedtitle{portuguese}{Combinar analisadores estáticos reduz falsos negativos? Evidências de 192 CVEs reais em C}
-\titlenote{Vídeo da equipe (YouTube, não listado): \linkvideo.}
 
 %% =====================================================================
 %% AUTORES
@@ -161,24 +171,31 @@
 %% Abstract em ingles (padrao do template) e, em seguida, o Resumo em
 %% portugues (obrigatorio pela regra R9 do roteiro da disciplina:
 %% 120-180 palavras com problema, base, metodo, resultado principal com
-%% numeros e limitacao principal). A acmart imprime na ordem: Abstract,
-%% Resumo, Keywords, Palavras-chave.
+%% numeros e limitacao principal). Cada resumo traz suas palavras-chave
+%% no final (comando \palavraschave), e a ordem impressa fica: Abstract,
+%% Keywords, Resumo, Palavras-chave.
 %% =====================================================================
 \begin{abstract}
 Static analyzers for C miss many real vulnerabilities, and combining them is a common recommendation whose gain and cost are poorly quantified. Using the replication package of Lipp et al. (ISSTA 2022), we compare, on 192 CVEs from nine C programs, the false-negative (FN) rate of the best individual analyzer (CommSCA) with that of the combination of six analyzers, in a paired design. The combination detected 30 more CVEs and none fewer: the FN rate dropped from 42.2\% to 26.6\% (difference of 15.6 percentage points; 95\% CI [10.4; 20.8]; one-sided exact McNemar test, p = 9.3 $\times$ 10\textsuperscript{$-$10}), at the cost of about 1.8 times more flagged functions. We found no evidence that the gain depends on the CWE class (p = 0.31), but the test has low power. The results are preliminary: our per-CVE recomputation is above the totals published by the authors (111 versus 101 for CommSCA), and the combination contains the best individual analyzer by construction.
+\palavraschave{static analysis; false negatives; CVE; tool combination; McNemar test}
 \end{abstract}
 
 \begin{translatedabstract}{portuguese}
 Analisadores estáticos de C deixam passar muitas vulnerabilidades reais, e combiná-los é uma recomendação comum cujo ganho e custo são pouco quantificados. Com o pacote de replicação de Lipp et al. (ISSTA 2022), comparamos, em 192 CVEs de nove programas em C, a taxa de falsos negativos (FN) do melhor analisador individual (CommSCA) com a da combinação de seis analisadores, em desenho pareado. A combinação detectou 30 CVEs a mais e nenhuma a menos: o FN caiu de 42,2\% para 26,6\% (diferença de 15,6 p.p.; IC 95\% [10,4; 20,8]; McNemar exato unilateral, p = 9,3 $\times$ 10\textsuperscript{$-$10}), com cerca de 1,8 vez mais funções sinalizadas. Não encontramos evidência de que o ganho dependa da classe CWE (p = 0,31), mas o teste tem pouco poder. Os resultados são preliminares: nosso recálculo por CVE fica acima dos totais publicados pelos autores (111 contra 101 para o CommSCA), e a combinação contém o melhor individual por construção.
+\palavraschave{análise estática; falsos negativos; CVE; combinação de ferramentas; teste de McNemar}
 \end{translatedabstract}
 
 %% =====================================================================
 %% PALAVRAS-CHAVE / KEYWORDS (3 a 5 termos; ingles e portugues)
+%% Ja impressas dentro de cada resumo acima (\palavraschave). Os
+%% comandos \keywords e \translatedkeywords NAO sao usados, senao a
+%% acmart as imprimiria de novo, agrupadas depois dos dois resumos.
 %% =====================================================================
-\keywords{static analysis; false negatives; CVE; tool combination; McNemar test}
-\translatedkeywords{portuguese}{análise estática; falsos negativos; CVE; combinação de ferramentas; teste de McNemar}
 
 \maketitle
+
+%% Metadado de palavras-chave do PDF (antes vinha de \keywords).
+\hypersetup{pdfkeywords={static analysis; false negatives; CVE; tool combination; McNemar test}}
 
 %% Idioma do CORPO DO TEXTO (a partir daqui): portugues. Com isso, os
 %% titulos fixos saem traduzidos (por exemplo, "Referências").
